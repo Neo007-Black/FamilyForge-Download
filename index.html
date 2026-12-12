@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FamilyForge — Request Access & Download</title>
+  <style>
+    :root {
+      --bg: #0d0e11;
+      --panel: #16181d;
+      --panel-soft: #1c1f26;
+      --input: #101216;
+      --border: #272a32;
+      --border-strong: #373b46;
+      --text: #eceae4;
+      --title: #f6f2e9;
+      --muted: #989ca6;
+      --soft: #c4c1b9;
+      --gold: #c9a96e;
+      --gold2: #e3c891;
+      --on-gold: #1a1408;
+      --ok: #8fc4a5;
+      --err: #e58b8b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #211c13 0%, var(--bg) 52%);
+      color: var(--text);
+      font: 14px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .wordmark-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      font-size: 13px;
+      color: var(--title);
+    }
+    .ver-pill {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      color: var(--gold2);
+      font-weight: 600;
+    }
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .top-badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (min-width: 880px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--gold2);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 400;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      color: var(--title);
+    }
+    .lead {
+      color: var(--soft);
+      font-size: 14.5px;
+      margin: 0 0 22px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 520px) {
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    .feat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .feat-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold2);
+      margin-bottom: 4px;
+    }
+    .feat p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .steps {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .steps-hdr {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .steps ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--soft);
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(201, 169, 110, 0.18);
+      color: var(--gold2);
+      font-weight: 600;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--title);
+    }
+    .card-sub {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    label.lbl {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 13px 0 6px;
+    }
+    input, textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: var(--input);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.14);
+    }
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--input);
+      cursor: pointer;
+      font-size: 12.5px;
+      color: var(--soft);
+      user-select: none;
+    }
+    .chip input {
+      width: auto;
+      margin: 0;
+      accent-color: var(--gold);
+    }
+    .btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--on-gold);
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.6; cursor: default; }
+    .msg {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .msg.ok {
+      display: block;
+      color: var(--ok);
+      background: rgba(143, 196, 165, 0.1);
+      border: 1px solid rgba(143, 196, 165, 0.35);
+    }
+    .msg.err {
+      display: block;
+      color: var(--err);
+      background: rgba(229, 139, 139, 0.1);
+      border: 1px solid rgba(229, 139, 139, 0.35);
+    }
+    .dl-box {
+      margin-top: 12px;
+      display: none;
+    }
+    .dl-box.show { display: block; }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      color: var(--gold2);
+      background: rgba(201, 169, 110, 0.12);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .dl-btn:hover { background: rgba(201, 169, 110, 0.22); }
+    .dl-meta {
+      font-size: 12px;
+      font-family: ui-monospace, Consolas, monospace;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    .tip {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-foot {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="none" stroke="#c9a96e" stroke-width="2.1"/>
+            <polyline points="4,9 16,16 28,9" fill="none" stroke="#c9a96e" stroke-width="2.1"/>
+            <line x1="16" y1="16" x2="16" y2="30" stroke="#c9a96e" stroke-width="2.1"/>
+          </svg>
+        </div>
+        <div>
+          <div class="wordmark-row">
+            <span class="wordmark">FAMILYFORGE</span>
+            <span class="ver-pill" id="verPill">v2.0.6</span>
+          </div>
+          <div class="sub">AI Family Creator for Autodesk Revit</div>
+        </div>
+      </div>
+      <div class="top-badge">Autodesk Revit 2018–2026 · Created by TYRO</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="badge">Parametric + Complex 3D Families</div>
+        <h1>AI Family Creator for Autodesk Revit</h1>
+        <p class="lead">
+          Describe a Revit family or attach a drawing/spec sheet to build parametric or high-detail 3D families with real reference planes, lookup tables, circular arrays, On/Off visibility parameters, and offline 3D preview.
+        </p>
+
+        <div class="features">
+          <div class="feat">
+            <div class="feat-title">Revit 2018 – 2026</div>
+            <p>One installer detects every installed Revit version on your PC automatically.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-title">Parametric &amp; Complex 3D</div>
+            <p>Supports reference planes, RadialArrays, MEP connectors, and lookup tables.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-title">Offline 3D Preview</div>
+            <p>Inspect and flex types inside Revit even in air-gapped or offline offices.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-title">Single-Device Email Lock</div>
+            <p>Verified via 6-digit email code; 1 active workstation per approved email.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="steps-hdr">How to Get Started</div>
+          <ol>
+            <li><span class="step-num">1</span><span><strong>Submit your email</strong> using the registration form.</span></li>
+            <li><span class="step-num">2</span><span><strong>Download FamilyForge-Setup.exe</strong> shown right after submitting.</span></li>
+            <li><span class="step-num">3</span><span><strong>Wait for approval</strong> from admin (<code>tyrotechsupport@gmail.com</code>).</span></li>
+            <li><span class="step-num">4</span><span><strong>Open Revit → FamilyForge</strong> and sign in with your 6-digit email code.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Request Access</h2>
+        <p class="card-sub">Register your email to unlock FamilyForge and download the installer.</p>
+
+        <form id="regForm">
+          <input id="hpWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="lbl" for="name">Full name *</label>
+          <input id="name" required maxlength="120" placeholder="e.g. Kyaw Thu">
+
+          <label class="lbl" for="email">Email address *</label>
+          <input id="email" type="email" required maxlength="160" placeholder="name@company.com">
+
+          <label class="lbl" for="company">Company / Firm</label>
+          <input id="company" maxlength="120" placeholder="e.g. Studio / BIM Team">
+
+          <label class="lbl">Revit version(s)</label>
+          <div class="chips" id="revitChips"></div>
+
+          <label class="lbl" for="note">Note (optional)</label>
+          <textarea id="note" rows="2" maxlength="300" placeholder="Role, discipline, or project note"></textarea>
+
+          <button class="btn" id="submitBtn" type="submit">Request Access &amp; Get Download</button>
+        </form>
+
+        <div class="msg" id="msg"></div>
+        <div class="dl-box" id="dlBox">
+          <a class="dl-btn" id="dlLink" href="https://github.com/Neo007-Black/FamilyForge-Download/releases/latest/download/FamilyForge-Setup.exe" target="_blank" rel="noopener">
+            <span>Download FamilyForge-Setup.exe</span>
+            <span class="dl-meta" id="dlMeta">v2.0.6 · 16.2 MB</span>
+          </a>
+          <p class="tip">If Windows SmartScreen appears, click <strong>More info → Run anyway</strong>.</p>
+        </div>
+
+        <div class="card-foot">
+          <span>One active device per email</span>
+          <span>Support: tyrotechsupport@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwuulHTUNPK1Ado4FCibj15LxyH0yzhshJove-9pXG9WAId0D1ZgRF2d8PTqWq-gZFg/exec';
+    const DEFAULT_DOWNLOAD = 'https://github.com/Neo007-Black/FamilyForge-Download/releases/latest/download/FamilyForge-Setup.exe';
+    const openedAt = Date.now();
+
+    const chipsEl = document.getElementById('revitChips');
+    [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].forEach(v => {
+      const lbl = document.createElement('label');
+      lbl.className = 'chip';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.name = 'revit'; cb.value = String(v);
+      if (v === 2025) cb.checked = true;
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(String(v)));
+      chipsEl.appendChild(lbl);
+    });
+
+    fetch('https://api.github.com/repos/Neo007-Black/FamilyForge-Download/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        const asset = (rel.assets || []).find(a => /FamilyForge-Setup\.exe$/i.test(a.name));
+        document.getElementById('verPill').textContent = rel.tag_name;
+        if (asset) {
+          const mb = (asset.size / (1024 * 1024)).toFixed(1);
+          document.getElementById('dlMeta').textContent = `${rel.tag_name} · ${mb} MB`;
+          document.getElementById('dlLink').href = asset.browser_download_url || DEFAULT_DOWNLOAD;
+        }
+      })
+      .catch(() => {});
+
+    const form = document.getElementById('regForm');
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+    const dlBox = document.getElementById('dlBox');
+    const dlLink = document.getElementById('dlLink');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const revit = Array.from(document.querySelectorAll('input[name=revit]:checked')).map(x => x.value).join(', ');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      msg.className = 'msg';
+      msg.textContent = '';
+
+      const payload = {
+        action: 'register',
+        hp: document.getElementById('hpWebsite').value,
+        elapsedMs: Date.now() - openedAt,
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        company: document.getElementById('company').value,
+        revit,
+        note: document.getElementById('note').value
+      };
+
+      try {
+        const resp = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const res = await resp.json();
+        msg.className = 'msg ' + (res && res.ok ? 'ok' : 'err');
+        msg.textContent = (res && res.message) || 'Done.';
+        if (res && res.ok) {
+          if (res.downloadUrl) dlLink.href = res.downloadUrl;
+          dlBox.classList.add('show');
+          if (!res.alreadyApproved) form.reset();
+        } else {
+          dlBox.classList.remove('show');
+        }
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Could not reach the registration server. Please try again.';
+        dlBox.classList.remove('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Request Access & Get Download';
+      }
+    });
+  </script>
+</body>
+</html>
